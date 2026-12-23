@@ -1,0 +1,62 @@
+---
+import '@fontsource/google-sans/latin-400.css';
+import '@fontsource/google-sans/latin-500.css';
+import '@fontsource/google-sans/latin-600.css';
+import '@fontsource/google-sans/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${profile.fullName} — IT Support · AI-Native Developer`,
+  description = `Portfolio of ${profile.fullName}, a BS IT Cum Laude graduate based in ${profile.location}, focused on IT Support, Helpdesk operations, and AI-native software development.`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#f8f9fa" id="theme-color-meta" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const useDark = saved ? saved === 'dark' : false;
+          if (useDark || (saved === 'system' && prefersDark)) {
+            document.documentElement.classList.add('dark');
+            const meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#0c0f12');
+          }
+        } catch {
+          // Default to light theme when storage is unavailable
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-accent-soft selection:text-accent">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-canvas"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

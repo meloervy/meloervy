@@ -1,0 +1,20 @@
+{
+  "name": "melo-garcia-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 8080",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 8080",
+    "check": "astro check",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@fontsource/google-sans": "^5.3.5",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

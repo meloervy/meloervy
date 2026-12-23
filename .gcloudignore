@@ -1,0 +1,23 @@
+.git/
+.env
+.env.*
+.astro/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+
+# Home workspace files unrelated to the site
+upload/
+.android/
+.gradle/
+.gemini/
+.bashrc
+.profile
+.bash_logout
+.npm/
+.bun/
+.local/

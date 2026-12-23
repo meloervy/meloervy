@@ -1,0 +1,350 @@
+---
+import { projectSlots } from '../data/projects';
+---
+
+<section id="work" class="scroll-mt-10 border-b border-line py-16 sm:py-20">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <h2 class="text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl">
+        Projects
+      </h2>
+      <p class="font-mono text-xs text-ink-muted">
+        Click a card to preview its gallery slots
+      </p>
+    </div>
+
+    <div class="mt-9 grid grid-cols-1 gap-6 md:grid-cols-2">
+      {projectSlots.map((project) => {
+        const cover = project.slides[0];
+        return (
+          <article class="surface-card surface-card-interactive group overflow-hidden rounded-xl">
+            <button
+              id={`project-card-btn-${project.id}`}
+              type="button"
+              data-project-dialog={`project-dialog-${project.id}`}
+              class="project-open-btn flex h-full w-full cursor-pointer flex-col text-left"
+            >
+              <div class="relative aspect-[16/10] w-full p-3 pb-0">
+                {cover?.image ? (
+                  <div class="relative h-full w-full overflow-hidden rounded-lg border border-line bg-subtle">
+                    <img
+                      src={cover.image}
+                      alt={cover.alt}
+                      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                ) : (
+                  <div class="img-slot relative flex h-full w-full flex-col items-center justify-center rounded-lg px-4 text-center">
+                    <svg
+                      class="h-8 w-8 text-ink-muted/65"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.25"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                      <path d="m21 15-4.5-4.5L7 20"></path>
+                    </svg>
+                    <span class="mt-2.5 font-mono text-[0.7rem] text-ink-muted">
+                      {cover?.label ?? '16:10 · Image'}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              <div class="flex flex-1 flex-col p-5 pt-4">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[0.7rem] text-accent">
+                    {project.code} · {project.category}
+                  </span>
+                  <span class="font-mono text-[0.68rem] text-ink-muted">
+                    {project.slides.length} slots
+                  </span>
+                </div>
+
+                <h3 class="mt-1.5 text-lg font-semibold tracking-[-0.02em] text-ink">
+                  {project.title}
+                </h3>
+
+                <p class="mt-1 text-sm text-ink-secondary">
+                  {project.tagline}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span class="rounded border border-line bg-subtle/70 px-2 py-0.5 font-mono text-[0.68rem] text-ink-secondary">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div class="mt-5 flex items-center justify-between border-t border-line pt-3.5 text-xs font-medium text-ink">
+                  <span class="transition-colors group-hover:text-accent">Open gallery</span>
+                  <div class="flex items-center gap-1" aria-hidden="true">
+                    {project.slides.map((_, idx) => (
+                      <span
+                        class:list={[
+                          'h-1.5 rounded-full transition-colors',
+                          idx === 0 ? 'w-3.5 bg-accent' : 'w-1.5 bg-line-strong',
+                        ]}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </button>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+
+  {projectSlots.map((project) => (
+    <dialog
+      id={`project-dialog-${project.id}`}
+      class="lightbox-dialog project-lightbox"
+      data-total={project.slides.length}
+      aria-labelledby={`project-dialog-title-${project.id}`}
+    >
+      <div class="flex items-center justify-between border-b border-line px-5 py-3">
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-mono text-xs text-accent">{project.code}</span>
+          <h3
+            id={`project-dialog-title-${project.id}`}
+            class="text-base font-semibold tracking-[-0.015em] text-ink"
+          >
+            {project.title}
+          </h3>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="slide-counter tabular-nums font-mono text-xs text-ink-muted">
+            1 / {project.slides.length}
+          </span>
+          <button
+            id={`project-dialog-close-${project.id}`}
+            type="button"
+            data-dialog-close
+            aria-label={`Close ${project.title} gallery`}
+            class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5">
+        <div class="relative aspect-[16/10] max-h-[60vh] w-full">
+          {project.slides.map((slide, idx) => (
+            <div
+              data-slide-panel={idx}
+              class:list={[
+                'slide-panel h-full w-full',
+                idx === 0 ? 'block' : 'hidden',
+              ]}
+            >
+              {slide.image ? (
+                <div class="h-full w-full overflow-hidden rounded-lg border border-line bg-subtle">
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div class="img-slot flex h-full w-full flex-col items-center justify-center rounded-lg px-6 text-center">
+                  <svg
+                    class="h-10 w-10 text-ink-muted/65"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <circle cx="8.5" cy="9.5" r="1.5"></circle>
+                    <path d="m21 15-4.5-4.5L7 20"></path>
+                  </svg>
+                  <p class="mt-3 font-mono text-xs text-ink-muted">{slide.label}</p>
+                  <p class="mt-1 text-sm text-ink-secondary">{slide.caption}</p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            {project.slides.map((slide, idx) => (
+              <button
+                id={`thumb-${project.id}-${idx + 1}`}
+                type="button"
+                data-slide-goto={idx}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'slide-thumb cursor-pointer rounded-md border px-2.5 py-1.5 font-mono text-[0.7rem] transition-colors',
+                  idx === 0
+                    ? 'border-accent bg-accent-soft text-accent'
+                    : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink',
+                ]}
+              >
+                0{idx + 1} · {slide.label.replace(/^16:10 · /, '')}
+              </button>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id={`prev-${project.id}`}
+              type="button"
+              data-slide-prev
+              aria-label="Previous image"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+            >
+              ←
+            </button>
+            <button
+              id={`next-${project.id}`}
+              type="button"
+              data-slide-next
+              aria-label="Next image"
+              class="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-line bg-surface text-ink-secondary transition-colors hover:border-line-strong hover:text-ink"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+          <p class="font-mono text-[0.7rem] text-ink-muted">
+            Add images in src/data/projects.ts
+          </p>
+          <div class="flex items-center gap-2">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary py-2 px-3.5 text-xs"
+              >
+                Live Site ↗
+              </a>
+            )}
+            {project.repoUrl && (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary py-2 px-3.5 text-xs"
+              >
+                Code ↗
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script is:inline>
+  (() => {
+    function setActiveSlide(dialog, nextIndex) {
+      const panels = Array.from(dialog.querySelectorAll('.slide-panel'));
+      const thumbs = Array.from(dialog.querySelectorAll('.slide-thumb'));
+      const counter = dialog.querySelector('.slide-counter');
+      const total = panels.length;
+      if (total === 0) return;
+      const wrapped = ((nextIndex % total) + total) % total;
+      dialog.dataset.index = String(wrapped);
+
+      panels.forEach((panel, i) => {
+        panel.classList.toggle('hidden', i !== wrapped);
+        panel.classList.toggle('block', i === wrapped);
+      });
+
+      thumbs.forEach((thumb, i) => {
+        const isActive = i === wrapped;
+        thumb.setAttribute('aria-pressed', String(isActive));
+        thumb.classList.toggle('border-accent', isActive);
+        thumb.classList.toggle('bg-accent-soft', isActive);
+        thumb.classList.toggle('text-accent', isActive);
+        thumb.classList.toggle('border-line', !isActive);
+        thumb.classList.toggle('bg-surface', !isActive);
+        thumb.classList.toggle('text-ink-muted', !isActive);
+      });
+
+      if (counter) {
+        counter.textContent = `${wrapped + 1} / ${total}`;
+      }
+    }
+
+    document.querySelectorAll('.project-open-btn').forEach((button) => {
+      button.addEventListener('click', () => {
+        const id = button.getAttribute('data-project-dialog');
+        if (!id) return;
+        const dialog = document.getElementById(id);
+        if (dialog instanceof HTMLDialogElement && !dialog.open) {
+          setActiveSlide(dialog, 0);
+          dialog.showModal();
+        }
+      });
+    });
+
+    document.querySelectorAll('dialog.project-lightbox').forEach((dialog) => {
+      dialog.dataset.index = '0';
+
+      dialog.querySelectorAll('[data-dialog-close]').forEach((btn) => {
+        btn.addEventListener('click', () => dialog.close());
+      });
+
+      dialog.querySelector('[data-slide-prev]')?.addEventListener('click', () => {
+        const cur = Number.parseInt(dialog.dataset.index || '0', 10);
+        setActiveSlide(dialog, cur - 1);
+      });
+
+      dialog.querySelector('[data-slide-next]')?.addEventListener('click', () => {
+        const cur = Number.parseInt(dialog.dataset.index || '0', 10);
+        setActiveSlide(dialog, cur + 1);
+      });
+
+      dialog.querySelectorAll('[data-slide-goto]').forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const idx = Number.parseInt(thumb.getAttribute('data-slide-goto') || '0', 10);
+          setActiveSlide(dialog, idx);
+        });
+      });
+
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          const cur = Number.parseInt(dialog.dataset.index || '0', 10);
+          setActiveSlide(dialog, cur - 1);
+        } else if (event.key === 'ArrowRight') {
+          const cur = Number.parseInt(dialog.dataset.index || '0', 10);
+          setActiveSlide(dialog, cur + 1);
+        }
+      });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  })();
+</script>

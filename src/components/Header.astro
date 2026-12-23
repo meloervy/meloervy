@@ -1,0 +1,156 @@
+---
+import { profile } from '../data/profile';
+---
+
+<header class="mx-auto flex w-full max-w-6xl items-center px-5 pt-6 sm:px-8 sm:pt-8">
+  <a
+    id="brand-home-link"
+    href="#top"
+    aria-label={`${profile.fullName} home`}
+    class="inline-flex items-center transition-opacity hover:opacity-75"
+  >
+    <img
+      src={profile.logoUrl}
+      alt="Melo Ervy Garcia logo"
+      class="h-7 w-auto object-contain dark:invert sm:h-8"
+    />
+  </a>
+</header>
+
+<div
+  id="floating-bottom-nav"
+  class="bottom-nav-shell pointer-events-none fixed inset-x-0 bottom-5 z-40 flex justify-center px-4"
+>
+  <nav
+    aria-label="Primary navigation"
+    class="glass-nav pointer-events-auto inline-flex h-12 items-center gap-5 rounded-full px-5"
+  >
+    <a
+      id="nav-projects"
+      href="#work"
+      class="text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+    >
+      Projects
+    </a>
+    <a
+      id="nav-background"
+      href="#background"
+      class="text-sm font-medium text-ink-secondary transition-colors hover:text-ink"
+    >
+      Background
+    </a>
+
+    <span class="h-4 w-px bg-line-strong/80" aria-hidden="true"></span>
+
+    <button
+      id="theme-toggle-btn"
+      type="button"
+      aria-label="Switch to dark mode"
+      aria-pressed="false"
+      class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-secondary transition-colors hover:bg-subtle/80 hover:text-ink"
+    >
+      <svg
+        id="icon-moon"
+        class="block h-4 w-4 dark:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+      </svg>
+      <svg
+        id="icon-sun"
+        class="hidden h-4 w-4 dark:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2"></path>
+        <path d="M12 20v2"></path>
+        <path d="m4.93 4.93 1.41 1.41"></path>
+        <path d="m17.66 17.66 1.41 1.41"></path>
+        <path d="M2 12h2"></path>
+        <path d="M20 12h2"></path>
+        <path d="m6.34 17.66-1.41 1.41"></path>
+        <path d="m19.07 4.93-1.41 1.41"></path>
+      </svg>
+    </button>
+  </nav>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('theme-toggle-btn');
+    const metaTheme = document.getElementById('theme-color-meta');
+
+    function syncThemeButton() {
+      if (!toggleBtn) return;
+      const isDark = root.classList.contains('dark');
+      toggleBtn.setAttribute('aria-pressed', String(isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      if (metaTheme) {
+        metaTheme.setAttribute('content', isDark ? '#0c0f12' : '#f8f9fa');
+      }
+    }
+
+    syncThemeButton();
+
+    toggleBtn?.addEventListener('click', () => {
+      const willBeDark = !root.classList.contains('dark');
+      root.classList.toggle('dark', willBeDark);
+      try {
+        localStorage.setItem('theme', willBeDark ? 'dark' : 'light');
+      } catch {
+        // Ignore storage errors in restricted browsing modes
+      }
+      syncThemeButton();
+    });
+
+    const bottomNav = document.getElementById('floating-bottom-nav');
+    if (bottomNav) {
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+
+      function updateNavVisibility() {
+        const currentY = window.scrollY;
+        const delta = currentY - lastScrollY;
+
+        if (currentY <= 80) {
+          bottomNav.classList.remove('nav-hidden');
+        } else if (delta > 6) {
+          bottomNav.classList.add('nav-hidden');
+        } else if (delta < -6) {
+          bottomNav.classList.remove('nav-hidden');
+        }
+
+        lastScrollY = currentY;
+        ticking = false;
+      }
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateNavVisibility);
+            ticking = true;
+          }
+        },
+        { passive: true },
+      );
+
+      bottomNav.addEventListener('focusin', () => {
+        bottomNav.classList.remove('nav-hidden');
+      });
+    }
+  })();
+</script>

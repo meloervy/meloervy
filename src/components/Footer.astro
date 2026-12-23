@@ -1,0 +1,18 @@
+---
+import { profile } from '../data/profile';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="border-t border-line pt-8 pb-24">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 text-xs text-ink-muted sm:px-8">
+    <p>© {currentYear} {profile.fullName}</p>
+    <a
+      id="footer-back-to-top"
+      href="#top"
+      class="font-mono transition-colors hover:text-ink"
+    >
+      Top ↑
+    </a>
+  </div>
+</footer>

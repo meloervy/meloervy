@@ -1,0 +1,302 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Google Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-elevated);
+  --color-subtle: var(--surface-subtle);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-accent: var(--accent-main);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+}
+
+:root {
+  color-scheme: light;
+  --surface-canvas: #f8f9fa;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eff2f5;
+  --placeholder-bg: #f1f3f6;
+  --placeholder-border: #cfd6df;
+  --text-primary: #111827;
+  --text-secondary: #475263;
+  --text-muted: #647082;
+  --border-subtle: #e3e7ed;
+  --border-strong: #c8d0dc;
+  --accent-main: #0369a1;
+  --accent-hover: #075985;
+  --accent-soft: rgba(3, 105, 161, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.54);
+  --glass-border: rgba(17, 24, 39, 0.1);
+  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --card-shadow-hover: 0 12px 28px -14px rgba(15, 23, 42, 0.14), 0 2px 6px -2px rgba(15, 23, 42, 0.05);
+}
+
+.dark {
+  color-scheme: dark;
+  --surface-canvas: #0c0f12;
+  --surface-elevated: #12161b;
+  --surface-subtle: #181d24;
+  --placeholder-bg: #141920;
+  --placeholder-border: #2e3744;
+  --text-primary: #f1f4f8;
+  --text-secondary: #a4b0be;
+  --text-muted: #8492a3;
+  --border-subtle: #222933;
+  --border-strong: #323c4a;
+  --accent-main: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --glass-bg: rgba(20, 25, 32, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 16px 34px -16px rgba(0, 0, 0, 0.6), 0 2px 8px -2px rgba(0, 0, 0, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  overflow-x: clip;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--accent-main);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-main);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.glass-nav {
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: none;
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+.bottom-nav-shell {
+  transform: translateY(0);
+  opacity: 1;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+
+.bottom-nav-shell.nav-hidden {
+  transform: translateY(calc(100% + 2rem));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.surface-card {
+  background-color: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.surface-card-interactive:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.img-slot {
+  background-color: var(--placeholder-bg);
+  border: 1px dashed var(--placeholder-border);
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.group:hover .img-slot {
+  border-color: var(--border-strong);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--text-primary);
+  color: var(--surface-canvas);
+  border: 1px solid var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.72rem 1.15rem;
+  border-radius: 0.5rem;
+  transition: opacity 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 0.72rem 1.05rem;
+  border-radius: 0.5rem;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-subtle);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
+
+.headshot-stage {
+  position: relative;
+}
+
+.dark .headshot-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 4% 0;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at 50% 55%, rgba(226, 232, 240, 0.16) 0%, rgba(148, 163, 184, 0.05) 52%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+dialog.lightbox-dialog {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 0.875rem;
+  box-shadow: 0 24px 64px -16px rgba(0, 0, 0, 0.34);
+  padding: 0;
+  width: min(94vw, 50rem);
+  max-height: 92vh;
+  margin: auto;
+  overflow-y: auto;
+}
+
+dialog.lightbox-dialog::backdrop {
+  background-color: rgba(12, 15, 18, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+dialog.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: transparent;
+  color: #ffffff;
+  border: 0;
+  border-radius: 1.5rem;
+  box-shadow: 0 30px 75px -18px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  padding: 0;
+  width: fit-content;
+  height: fit-content;
+  max-width: 92vw;
+  max-height: 90vh;
+  margin: auto;
+  overflow: hidden;
+}
+
+dialog.photo-lightbox[open] {
+  display: block;
+}
+
+dialog.photo-lightbox::backdrop {
+  background-color: rgba(8, 10, 14, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.edu-card {
+  position: relative;
+  display: inline-block;
+  border: 0;
+  border-radius: 1rem;
+  background-color: var(--surface-subtle);
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 10px -4px rgba(15, 23, 42, 0.14);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edu-card:hover {
+  box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.28);
+}
+
+.dark .edu-card {
+  box-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.45);
+}
+
+.dark .edu-card:hover {
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
