@@ -1,5 +1,6 @@
 ---
 import { profile, experience, skills, tools, education, awards } from '../data/profile';
+import { withBase } from '../utils/url';
 ---
 
 <section id="background" class="scroll-mt-10 py-16 sm:py-20">
@@ -10,7 +11,7 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
       </h2>
       <a
         id="background-resume-link"
-        href={profile.resumeUrl}
+        href={withBase(profile.resumeUrl)}
         download={profile.resumeFilename}
         class="font-mono text-xs font-medium text-accent transition-opacity hover:opacity-80"
       >
@@ -51,7 +52,7 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
                           {media.image ? (
                             <div class="h-full w-full overflow-hidden rounded-lg border border-line bg-subtle">
                               <img
-                                src={media.image}
+                                src={withBase(media.image)}
                                 alt={media.alt}
                                 class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                               />
@@ -113,7 +114,7 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
             {tools.map((tool) => (
               <li class="inline-flex items-center gap-2.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-sm font-medium text-ink">
                 <img
-                  src={tool.icon}
+                  src={withBase(tool.icon)}
                   alt={tool.alt}
                   class="h-5 w-5 shrink-0 object-contain"
                 />
@@ -151,13 +152,13 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
                     {photo.cardRatio ? (
                       <div class="relative flex h-full w-full items-center justify-center overflow-hidden">
                         <img
-                          src={photo.image}
+                          src={photo.image ? withBase(photo.image) : undefined}
                           alt=""
                           aria-hidden="true"
                           class="absolute inset-0 h-full w-full scale-125 object-cover blur-xl brightness-90"
                         />
                         <img
-                          src={photo.image}
+                          src={photo.image ? withBase(photo.image) : undefined}
                           alt={photo.alt}
                           width={photo.width}
                           height={photo.height}
@@ -166,7 +167,7 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
                       </div>
                     ) : (
                       <img
-                        src={photo.image}
+                        src={photo.image ? withBase(photo.image) : undefined}
                         alt={photo.alt}
                         width={photo.width}
                         height={photo.height}
@@ -207,7 +208,7 @@ import { profile, experience, skills, tools, education, awards } from '../data/p
       {media.image ? (
         <div class="relative leading-none">
           <img
-            src={media.image}
+            src={withBase(media.image)}
             alt={media.alt}
             width={media.width}
             height={media.height}

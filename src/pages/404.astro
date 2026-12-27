@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { withBase } from '../utils/url';
 ---
 
 <BaseLayout title="Page Not Found — Melo Ervy Garcia">
@@ -14,7 +15,7 @@ import Footer from '../components/Footer.astro';
     <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-secondary">
       The page you requested does not exist or may have moved.
     </p>
-    <a id="not-found-home-link" href="/" class="btn-primary mt-7">
+    <a id="not-found-home-link" href={withBase('/')} class="btn-primary mt-7">
       Return home
     </a>
   </main>

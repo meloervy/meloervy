@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { withBase } from '../utils/url';
 ---
 
 <section id="top" class="border-b border-line">
@@ -21,7 +22,7 @@ import { profile } from '../data/profile';
         <div class="mt-7 hidden flex-wrap items-center gap-3 sm:flex">
           <a
             id="hero-download-resume"
-            href={profile.resumeUrl}
+            href={withBase(profile.resumeUrl)}
             download={profile.resumeFilename}
             class="btn-primary"
           >
@@ -68,7 +69,7 @@ import { profile } from '../data/profile';
 
       <div class="headshot-stage flex items-end justify-end overflow-hidden border-b border-line sm:border-b-0">
         <img
-          src={profile.photoUrl}
+          src={withBase(profile.photoUrl)}
           alt={profile.photoAlt}
           class="relative z-10 block h-auto w-full object-contain object-bottom drop-shadow-[0_12px_24px_rgba(15,23,42,0.08)] dark:drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]"
         />
@@ -82,7 +83,7 @@ import { profile } from '../data/profile';
       <div class="mt-5 flex flex-wrap items-center gap-2.5">
         <a
           id="hero-download-resume-mobile"
-          href={profile.resumeUrl}
+          href={withBase(profile.resumeUrl)}
           download={profile.resumeFilename}
           class="btn-primary py-2.5 px-4 text-xs"
         >

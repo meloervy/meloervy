@@ -1,5 +1,6 @@
 ---
 import { projectSlots } from '../data/projects';
+import { withBase } from '../utils/url';
 ---
 
 <section id="work" class="scroll-mt-10 border-b border-line py-16 sm:py-20">
@@ -28,7 +29,7 @@ import { projectSlots } from '../data/projects';
                 {cover?.image ? (
                   <div class="relative h-full w-full overflow-hidden rounded-lg border border-line bg-subtle">
                     <img
-                      src={cover.image}
+                      src={withBase(cover.image)}
                       alt={cover.alt}
                       class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
@@ -161,7 +162,7 @@ import { projectSlots } from '../data/projects';
               {slide.image ? (
                 <div class="h-full w-full overflow-hidden rounded-lg border border-line bg-subtle">
                   <img
-                    src={slide.image}
+                    src={withBase(slide.image)}
                     alt={slide.alt}
                     class="h-full w-full object-cover"
                   />

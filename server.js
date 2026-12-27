@@ -79,7 +79,11 @@ const server = http.createServer((req, res) => {
   }
 
   const normalized = path.posix.normalize(decodedPath);
-  const relativePath = normalized.replace(/^\/+/, '');
+  const stripped =
+    normalized === '/meloervy' || normalized.startsWith('/meloervy/')
+      ? normalized.slice('/meloervy'.length) || '/'
+      : normalized;
+  const relativePath = stripped.replace(/^\/+/, '');
   let candidate = path.resolve(DIST_DIR, relativePath);
 
   if (candidate !== DIST_DIR && !candidate.startsWith(`${DIST_DIR}${path.sep}`)) {

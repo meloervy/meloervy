@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import { withBase } from '../utils/url';
 ---
 
 <header class="mx-auto flex w-full max-w-6xl items-center px-5 pt-6 sm:px-8 sm:pt-8">
@@ -10,7 +11,7 @@ import { profile } from '../data/profile';
     class="inline-flex items-center transition-opacity hover:opacity-75"
   >
     <img
-      src={profile.logoUrl}
+      src={withBase(profile.logoUrl)}
       alt="Melo Ervy Garcia logo"
       class="h-7 w-auto object-contain dark:invert sm:h-8"
     />
