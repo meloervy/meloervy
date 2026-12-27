@@ -21,7 +21,7 @@
 
 :root {
   color-scheme: light;
-  --surface-canvas: #f8f9fa;
+  --surface-canvas: #fffaf1;
   --surface-elevated: #ffffff;
   --surface-subtle: #eff2f5;
   --placeholder-bg: #f1f3f6;
@@ -199,6 +199,21 @@ body {
 
 .btn-secondary:active {
   transform: translateY(0);
+}
+
+.btn-icon {
+  padding: 0;
+  width: 2.4375rem;
+  height: 2.4375rem;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .btn-icon {
+    width: 2.5625rem;
+    height: 2.5625rem;
+  }
 }
 
 .headshot-stage {

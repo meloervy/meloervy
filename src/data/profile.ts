@@ -44,13 +44,15 @@ export const profile = {
   location: 'Pasig City, Metro Manila',
   email: 'meloervy@gmail.com',
   gmailComposeUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=meloervy@gmail.com',
+  linkedinUrl: 'https://www.linkedin.com/in/melo-ervy-garcia-a26332207/',
+  githubUrl: 'https://github.com/meloervy',
   logoUrl: '/images/me-icon.svg',
   resumeUrl: '/resume/Melo_Ervy_Garcia_Resume_ITSupport.pdf',
   resumeFilename: 'Melo_Ervy_Garcia_Resume_ITSupport.pdf',
   photoUrl: '/images/headshot.png',
   photoAlt: 'Headshot portrait of Melo Ervy Garcia',
   tagline:
-    'BS Information Technology graduate focused on reliable IT support, hardware & network troubleshooting, and software development.',
+    'BSIT graduate with hands-on experience on IT support, hardware & network troubleshooting, and software development.',
   metrics: [
     { value: '70% → 90%+', label: 'SLA compliance' },
     { value: '20+ / day', label: 'Tickets triaged' },
